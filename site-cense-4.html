@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CENSE — Espace RC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* ════════════════════════════════════════
+   GLOBAL RESET & PAGE SYSTEM
+════════════════════════════════════════ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #FDF0FD;
+  color: #2D0B3E;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* ════════════════════════════════════════
+   GLOBAL NAV BAR (shared)
+════════════════════════════════════════ */
+.global-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(45,11,62,0.96);
+  backdrop-filter: blur(12px);
+  padding: 0 2rem;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: white;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nav-brand span {
+  background: #F096F0;
+  color: #2D0B3E;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── CENSE LOGO ── */
+.cense-logo-nav {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+  color: #F096F0;
+  text-transform: uppercase;
+}
+.cense-logo-hero {
+  display: inline-block;
+  background: #F096F0;
+  color: #2D0B3E;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 6rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.18em 0.45em;
+  border-radius: 10px;
+  line-height: 1;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.5s ease both;
+}
+.cense-logo-page {
+  display: inline-block;
+  background: #F096F0;
+  color: #2D0B3E;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  line-height: 1;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+.nav-links {
+  display: flex;
+  gap: 0.4rem;
+}
+.nav-link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  padding: 0.35rem 0.85rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.18s;
+  border: 1px solid transparent;
+}
+.nav-link:hover { color: white; }
+.nav-link.active {
+  color: white;
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+}
+
+/* ════════════════════════════════════════
+   PAGE 0 — ACCUEIL
+════════════════════════════════════════ */
+#page-home {
+  min-height: 100vh;
+  background: #2D0B3E;
+  color: white;
+  padding-top: 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background grid */
+#page-home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(240,150,240,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,150,240,0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Glows */
+.home-glow-1 {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240,150,240,0.25) 0%, transparent 70%);
+  top: -100px; right: -150px;
+  pointer-events: none;
+}
+.home-glow-2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240,150,240,0.12) 0%, transparent 70%);
+  bottom: 50px; left: -100px;
+  pointer-events: none;
+}
+
+.home-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #F096F0;
+  font-weight: 600;
+  margin-bottom: 1.8rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(240,150,240,0.3);
+  border-radius: 30px;
+  background: rgba(240,150,240,0.06);
+  animation: fadeIn 0.6s ease both;
+}
+
+.home-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  font-weight: 700;
+  color: white;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+.home-title em {
+  font-style: italic;
+  color: #F096F0;
+}
+
+.home-sub {
+  margin-top: 1.4rem;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  max-width: 560px;
+  font-weight: 300;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+
+/* Tool cards */
+.home-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 3.5rem;
+  width: 100%;
+  max-width: 780px;
+  animation: fadeUp 0.7s ease 0.3s both;
+}
+
+.home-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 2rem 1.8rem;
+  cursor: pointer;
+  transition: all 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+.home-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.28s;
+  border-radius: 20px;
+}
+.home-card-a::before { background: linear-gradient(135deg, rgba(240,150,240,0.25), rgba(240,150,240,0.06)); }
+.home-card-b::before { background: linear-gradient(135deg, rgba(240,150,240,0.2), rgba(180,80,220,0.06)); }
+
+.home-card:hover::before { opacity: 1; }
+.home-card:hover {
+  border-color: rgba(240,150,240,0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 60px rgba(240,150,240,0.15);
+}
+
+.card-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.card-number::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+
+.card-big-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+}
+
+.card-title-main {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+}
+
+.card-desc {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  transition: color 0.2s;
+}
+.home-card:hover .card-cta { color: white; }
+.card-cta-arrow {
+  transition: transform 0.2s;
+  font-size: 1rem;
+}
+.home-card:hover .card-cta-arrow { transform: translateX(4px); }
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+}
+.tag-a { background: rgba(240,150,240,0.25); color: #F096F0; }
+.tag-b { background: rgba(240,150,240,0.15); color: #dda0dd; }
+.tag-c { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); }
+
+/* home-card-c */
+.home-card-c::before { background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(240,150,240,0.08)); }
+
+/* ════════════════════════════════════════
+   PAGE 3 — COMPARAISON DES OFFRES
+════════════════════════════════════════ */
+#page-comparaison {
+  padding-top: 52px;
+  background: #FDF0FD;
+  min-height: 100vh;
+}
+.cmp-header {
+  background: #2D0B3E;
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+}
+.cmp-header .logo-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(240,150,240,0.7);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+.cmp-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  color: white;
+  line-height: 1.1;
+}
+.cmp-header p {
+  margin-top: 0.6rem;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+.cmp-header::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #F096F0;
+  margin: 1rem auto 0;
+}
+
+/* note offre essentiel */
+.cmp-note {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #7A5A8A;
+  padding: 0.8rem 2rem;
+  font-style: italic;
+  background: rgba(240,150,240,0.08);
+  border-bottom: 1px solid #E8C0E8;
+}
+
+/* wrapper */
+.cmp-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+/* Pricing strip */
+.cmp-pricing-strip {
+  display: grid;
+  grid-template-columns: 200px repeat(4, 1fr);
+  gap: 0;
+  margin-bottom: 0;
+  position: sticky;
+  top: 52px;
+  z-index: 100;
+  background: white;
+  border: 1.5px solid #E8C0E8;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(45,11,62,0.08);
+}
+.cmp-pricing-label {
+  background: #2D0B3E;
+  padding: 1.2rem 1rem;
+  display: flex;
+  align-items: center;
+}
+.cmp-pricing-label span {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+.cmp-offer-col {
+  padding: 1rem 0.8rem;
+  text-align: center;
+  border-left: 1px solid #E8C0E8;
+  position: relative;
+}
+.cmp-offer-col.highlight {
+  background: #2D0B3E;
+}
+.cmp-offer-col.highlight .cmp-offer-name { color: white; }
+.cmp-offer-col.highlight .cmp-offer-price { color: #F096F0; }
+.cmp-offer-col.highlight .cmp-offer-price-sub { color: rgba(255,255,255,0.5); }
+.cmp-offer-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2D0B3E;
+  margin-bottom: 0.25rem;
+}
+.cmp-offer-price {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #2D0B3E;
+  line-height: 1;
+}
+.cmp-offer-price-sub {
+  font-size: 0.65rem;
+  color: #7A5A8A;
+  margin-top: 0.15rem;
+}
+.cmp-best-badge {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #F096F0;
+  color: #2D0B3E;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.6rem;
+  border-radius: 0 0 6px 6px;
+}
+
+/* Section rows */
+.cmp-section-header {
+  display: grid;
+  grid-template-columns: 200px repeat(4, 1fr);
+  background: rgba(240,150,240,0.12);
+  border-left: 1.5px solid #E8C0E8;
+  border-right: 1.5px solid #E8C0E8;
+  border-bottom: 1px solid #E8C0E8;
+  padding: 0;
+}
+.cmp-section-title {
+  grid-column: 1 / -1;
+  padding: 0.65rem 1rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #2D0B3E;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cmp-section-title::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  background: #F096F0;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.cmp-row {
+  display: grid;
+  grid-template-columns: 200px repeat(4, 1fr);
+  border-left: 1.5px solid #E8C0E8;
+  border-right: 1.5px solid #E8C0E8;
+  border-bottom: 1px solid #E8C0E8;
+  background: white;
+  transition: background 0.15s;
+}
+.cmp-row:hover { background: rgba(240,150,240,0.04); }
+.cmp-row:last-child { border-radius: 0 0 16px 16px; border-bottom: 1.5px solid #E8C0E8; }
+
+.cmp-feature-name {
+  padding: 0.7rem 1rem;
+  font-size: 0.78rem;
+  color: #4A1060;
+  font-weight: 500;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #E8C0E8;
+}
+.cmp-cell {
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  border-right: 1px solid #E8C0E8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+.cmp-cell:last-child { border-right: none; }
+.cmp-cell.col-highlight { background: rgba(45,11,62,0.03); }
+.cmp-yes { color: #2D0B3E; font-size: 1.1rem; font-weight: 700; }
+.cmp-no { color: #D0B0D0; font-size: 1.1rem; }
+.cmp-tag-offert { background: #F096F0; color: #2D0B3E; font-size: 0.6rem; font-weight: 800; padding: 0.12rem 0.45rem; border-radius: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+.cmp-text { font-size: 0.74rem; color: #5A1A7A; font-weight: 600; }
+.cmp-bold { font-size: 0.74rem; color: #2D0B3E; font-weight: 700; }
+
+/* Options & Marketplace box */
+.cmp-extras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.cmp-extra-box {
+  background: white;
+  border: 1.5px solid #E8C0E8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cmp-extra-box-header {
+  background: #2D0B3E;
+  color: white;
+  padding: 0.65rem 1rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cmp-extra-box-header span.pill {
+  background: rgba(240,150,240,0.25);
+  color: #F096F0;
+  font-size: 0.58rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 10px;
+}
+.cmp-extra-item {
+  padding: 0.55rem 1rem;
+  font-size: 0.8rem;
+  color: #4A1060;
+  border-bottom: 1px solid #E8C0E8;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cmp-extra-item:last-child { border-bottom: none; }
+.cmp-extra-item::before { content: '→'; color: #F096F0; font-weight: 700; font-size: 0.75rem; flex-shrink: 0; }
+
+/* legal note */
+.cmp-legal {
+  text-align: center;
+  font-size: 0.72rem;
+  color: #7A5A8A;
+  margin-top: 1.5rem;
+  font-style: italic;
+}
+
+
+/* Features row */
+.home-features {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  animation: fadeUp 0.7s ease 0.45s both;
+}
+.home-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+}
+.home-feature .dot-f {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #F096F0;
+  flex-shrink: 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════
+   PAGE 1 — ARBRE DÉCISIONNEL (OFFRES)
+════════════════════════════════════════ */
+#page-offres {
+  padding-top: 52px;
+  background: #FDF0FD;
+  min-height: 100vh;
+}
+
+/* Scoped styles for arbre */
+#page-offres .p-header {
+  padding: 2.5rem 2rem 1.5rem;
+  text-align: center;
+  position: relative;
+  background: #2D0B3E;
+}
+#page-offres .p-header::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #F096F0;
+  margin: 1rem auto 0;
+}
+#page-offres .logo-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(240,150,240,0.7);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+#page-offres .p-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  color: white;
+  line-height: 1.1;
+}
+#page-offres .p-header p {
+  margin-top: 0.6rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+/* ── SCREENS ── */
+.o-screen { display: none; }
+.o-screen.active { display: block; }
+
+#o-screen-home {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+}
+.o-section-intro {
+  text-align: center;
+  font-size: 0.83rem;
+  color: #7A5A8A;
+  margin-bottom: 1.2rem;
+  font-style: italic;
+}
+
+.o-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1rem;
+}
+.o-choice-card {
+  background: white;
+  border: 1.5px solid #E8C0E8;
+  border-radius: 14px;
+  padding: 1.3rem 1.1rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+.o-choice-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #2D0B3E;
+  opacity: 0;
+  transition: opacity 0.22s;
+  border-radius: 14px;
+}
+
+.o-card-icon {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  display: block;
+  position: relative;
+  z-index: 1;
+  transition: filter 0.22s;
+}
+.o-card-title {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #2D0B3E;
+  line-height: 1.3;
+  position: relative;
+  z-index: 1;
+  transition: color 0.22s;
+}
+.o-card-badge {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 20px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.22s;
+}
+.o-badge-starter { background: rgba(45,11,62,0.08); color: #5A1A7A; }
+.o-badge-essentiel { background: rgba(240,150,240,0.2); color: #8B1A9A; }
+.o-badge-avancee { background: #F096F0; color: #2D0B3E; }
+
+/* Result screen */
+#o-screen-result {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+  animation: fadeUp 0.4s ease both;
+}
+.o-result-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 20px;
+  border: 1.5px solid #E8C0E8;
+  position: relative;
+  overflow: hidden;
+}
+.o-result-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  border-radius: 20px 20px 0 0;
+}
+.o-result-header.starter::before { background: #5A1A7A; }
+.o-result-header.essentiel::before { background: #8B1A9A; }
+.o-result-header.avancee::before { background: #F096F0; }
+
+.o-result-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7A5A8A;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+.o-result-client {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #2D0B3E;
+  margin-bottom: 0.8rem;
+}
+.o-result-offer-name {
+  display: inline-block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  padding: 0.3rem 1.3rem;
+  border-radius: 40px;
+  color: white;
+}
+.starter .o-result-offer-name { background: #5A1A7A; }
+.essentiel .o-result-offer-name { background: #8B1A9A; }
+.avancee .o-result-offer-name { background: #F096F0; color: #2D0B3E; }
+
+/* Update feature section header colors to CENSE */
+.o-piloter .o-feature-section-header { background: #5A1A7A; }
+.o-payer .o-feature-section-header { background: #8B1A9A; }
+.o-collaborer .o-feature-section-header { background: #2D0B3E; }
+.o-ventes .o-feature-section-header { background: #7A3A9A; }
+.o-conformite .o-feature-section-header { background: #9B50B0; }
+.o-feature-items { padding: 0.9rem 1.3rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.o-feature-item { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.85rem; color: #2D2D2D; line-height: 1.4; }
+.o-feature-item .o-check { color: #4CAF50; font-size: 0.95rem; flex-shrink: 0; margin-top: 0.05rem; }
+.o-offert-tag { display: inline-block; background: #FDE8E8; color: #F096F0; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.12rem 0.4rem; border-radius: 4px; margin-left: 0.3rem; vertical-align: middle; }
+
+.o-back-btn {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: none; border: 1.5px solid #E8C0E8;
+  padding: 0.55rem 1.1rem; border-radius: 40px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.83rem;
+  font-weight: 500; color: #7A5A8A; cursor: pointer;
+  transition: all 0.2s; margin-bottom: 1.3rem;
+}
+.o-back-btn:hover { background: white; color: #2D0B3E; border-color: #2D0B3E; }
+
+/* ════════════════════════════════════════
+   PAGE 2 — FACTURATION ÉLECTRONIQUE (RC)
+════════════════════════════════════════ */
+#page-facturation {
+  padding-top: 52px;
+  min-height: 100vh;
+  background: #FDF0FD;
+}
+
+/* ── TOPBAR ── */
+.rc-topbar {
+  background: #2D0B3E;
+  color: white;
+  padding: 0.65rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+}
+.rc-topbar-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; }
+.rc-topbar-tag { background: #F096F0; color: #2D0B3E; padding: 0.18rem 0.6rem; border-radius: 20px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── HERO ── */
+.rc-hero { padding: 2.5rem 2rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+.rc-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.1; }
+.rc-hero h1 span { color: #F096F0; }
+.rc-hero-sub { margin-top: 0.6rem; color: #7A5A8A; font-size: 0.9rem; max-width: 580px; line-height: 1.6; }
+.rc-hero-dates { display: flex; gap: 0.8rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.rc-date-pill { display: flex; align-items: center; gap: 0.4rem; background: white; border: 1.5px solid #E8C0E8; padding: 0.4rem 0.9rem; border-radius: 40px; font-size: 0.78rem; font-weight: 500; }
+.rc-dot { width: 7px; height: 7px; border-radius: 50%; }
+.rc-dot-orange { background: #F096F0; }
+.rc-dot-blue { background: #1D4ED8; }
+
+/* ── QUESTION BAR ── */
+.rc-question-bar { background: white; border: 1.5px solid #E8C0E8; border-radius: 14px; padding: 1rem 1.3rem; margin: 1.2rem auto; max-width: 1100px; }
+.rc-question-bar-title { font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7A5A8A; margin-bottom: 0.6rem; }
+.rc-question-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.rc-qtab { padding: 0.38rem 0.9rem; border-radius: 30px; border: 1.5px solid #E8C0E8; background: #FDF0FD; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: all 0.18s; color: #4A1060; }
+.rc-qtab:hover, .rc-qtab.active { background: #2D0B3E; color: white; border-color: #2D0B3E; }
+
+/* ── MAIN LAYOUT ── */
+.rc-main-layout { max-width: 1100px; margin: 0 auto 4rem; padding: 0 2rem; display: grid; grid-template-columns: 1fr; gap: 1.2rem; align-items: start; }
+
+/* ── SIDEBAR (masquée — doublon avec "Accès rapide par profil") ── */
+.rc-sidebar { display: none; }
+.rc-sidebar-header { display: none; }
+.rc-sidebar-list { display: none; }
+.rc-sidebar-item { display: none; }
+.rc-sidebar-divider { display: none; }
+
+/* ── CONTENT ── */
+.rc-content-area { min-width: 0; }
+
+/* Status card */
+.rc-status-card { background: white; border: 1.5px solid #E8C0E8; border-radius: 14px; overflow: hidden; margin-bottom: 1.1rem; }
+.rc-status-card-header { padding: 1.1rem 1.4rem; display: flex; align-items: center; gap: 0.9rem; border-bottom: 1.5px solid #E8C0E8; }
+.rc-status-card-header .rc-big-icon { font-size: 1.8rem; }
+.rc-status-card-header-text h2 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; }
+.rc-status-card-header-text p { font-size: 0.78rem; color: #7A5A8A; margin-top: 0.1rem; }
+
+/* Obligation matrix */
+.rc-obli-matrix { padding: 1.1rem 1.4rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.7rem; }
+.rc-obli-cell { border-radius: 10px; padding: 0.8rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.rc-obli-cell-title { font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.rc-obli-cell-date { font-size: 0.68rem; color: #7A5A8A; }
+
+/* Verdict badges */
+.rc-verdict { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.22rem 0.6rem; border-radius: 20px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.rc-v-yes { background: #EAF4EE; color: #2D6A4F; }
+.rc-v-no { background: #FEE8E8; color: #B91C1C; }
+.rc-v-partial { background: #FEF0E5; color: #C85D00; }
+.rc-v-conditional { background: #FFFBEB; color: #92400E; }
+.rc-v-reporting { background: #EEF2FF; color: #1D4ED8; }
+
+/* Details section */
+.rc-details-section { padding: 1.1rem 1.4rem; border-top: 1.5px solid #E8C0E8; }
+.rc-details-section h3 { font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7A5A8A; margin-bottom: 0.7rem; }
+
+/* Case rows */
+.rc-case-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 0.4rem 0.8rem; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid #E8C0E8; font-size: 0.82rem; }
+.rc-case-row:last-child { border-bottom: none; }
+.rc-case-row-label { font-weight: 500; color: #4A1060; }
+.rc-case-row-sub { font-size: 0.72rem; color: #7A5A8A; grid-column: 1; margin-top: -0.35rem; }
+
+/* Alert box */
+.rc-alert-box { border-radius: 9px; padding: 0.8rem 1rem; margin-top: 0.7rem; font-size: 0.8rem; line-height: 1.5; border-left: 4px solid; display: flex; gap: 0.5rem; }
+.rc-alert-box.warn { background: #FFFBEB; border-color: #D97706; color: #78350F; }
+.rc-alert-box.info { background: #EEF2FF; border-color: #3B82F6; color: #1E3A8A; }
+.rc-alert-box.danger { background: #FEE8E8; border-color: #EF4444; color: #7F1D1D; }
+.rc-alert-box.success { background: #EAF4EE; border-color: #10B981; color: #064E3B; }
+.rc-alert-icon { font-size: 0.95rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+/* Sanctions */
+.rc-sanctions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.7rem; }
+.rc-sanction-item { background: #FEE8E8; border-radius: 8px; padding: 0.65rem; text-align: center; }
+.rc-sanction-item .rc-amount { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800; color: #B91C1C; }
+.rc-sanction-item .rc-label { font-size: 0.67rem; color: #7F1D1D; margin-top: 0.15rem; }
+
+/* Summary table */
+.rc-summary-table-wrap { background: white; border: 1.5px solid #E8C0E8; border-radius: 14px; overflow: hidden; margin-bottom: 1.1rem; }
+.rc-summary-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+.rc-summary-table-wrap thead { background: #2D0B3E; color: white; }
+.rc-summary-table-wrap th { padding: 0.75rem 0.9rem; text-align: left; font-family: 'Syne', sans-serif; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+.rc-summary-table-wrap td { padding: 0.6rem 0.9rem; border-bottom: 1px solid #E8C0E8; vertical-align: middle; }
+.rc-summary-table-wrap tr:last-child td { border-bottom: none; }
+.rc-summary-table-wrap tr:hover td { background: #FDF0FD; }
+.rc-summary-table-wrap tr.rc-clickable { cursor: pointer; }
+
+/* Panel show/hide */
+.rc-panel { display: none; }
+.rc-panel.active { display: block; }
+
+/* Info card / timeline */
+.rc-info-card { background: white; border: 1.5px solid #E8C0E8; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+.rc-info-card h4 { font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7A5A8A; margin-bottom: 0.6rem; }
+.rc-timeline-item { display: flex; gap: 0.7rem; margin-bottom: 0.6rem; }
+.rc-tl-dot { width: 30px; height: 30px; border-radius: 50%; background: #2D0B3E; color: white; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 0.62rem; font-weight: 800; flex-shrink: 0; }
+.rc-tl-dot.orange { background: #F096F0; }
+.rc-tl-dot.blue { background: #1D4ED8; }
+.rc-tl-text strong { display: block; font-size: 0.83rem; }
+.rc-tl-text span { font-size: 0.75rem; color: #7A5A8A; }
+
+/* ════════════════════════════════════════
+   BACK BUTTON (pages internes)
+════════════════════════════════════════ */
+.page-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.18s;
+  position: absolute;
+  top: 1rem;
+  left: 1.5rem;
+  z-index: 10;
+}
+.page-back-btn:hover {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* back btn on light bg pages */
+.page-back-btn.light {
+  background: white;
+  border-color: #E8C0E8;
+  color: #4A1060;
+}
+.page-back-btn.light:hover {
+  background: #FDF0FD;
+  border-color: #2D0B3E;
+  color: #2D0B3E;
+}
+
+/* Ensure headers that contain back buttons have relative positioning */
+#page-offres .p-header,
+.cmp-header,
+.rc-topbar-wrap {
+  position: relative;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .home-cards { grid-template-columns: 1fr; }
+  .home-features { flex-wrap: wrap; gap: 1rem; }
+  .rc-main-layout { grid-template-columns: 1fr; }
+  .rc-sidebar { position: static; }
+  .rc-obli-matrix { grid-template-columns: 1fr 1fr; }
+  .rc-case-row { grid-template-columns: 1fr; }
+  .rc-sanctions { grid-template-columns: 1fr 1fr; }
+  .nav-links .nav-link { font-size: 0.68rem; padding: 0.3rem 0.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ GLOBAL NAV ════════ -->
+<nav class="global-nav">
+  <div class="nav-brand" onclick="navigate('home')">
+    <div class="cense-logo-nav">CENSE</div>
+    <span style="background:#F096F0;color:#2D0B3E;font-size:0.6rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:3px;letter-spacing:0.12em;text-transform:uppercase;">RC</span>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active" id="nav-home" onclick="navigate('home')">Accueil</div>
+    <div class="nav-link" id="nav-offres" onclick="navigate('offres')">Recommander une offre</div>
+    <div class="nav-link" id="nav-facturation" onclick="navigate('facturation')">Facturation électronique</div>
+    <div class="nav-link" id="nav-comparaison" onclick="navigate('comparaison')">Comparer les offres</div>
+    <div class="nav-link" id="nav-besoins" onclick="navigate('besoins')">Choisir par besoins</div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 0 — ACCUEIL
+══════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <div class="home-glow-1"></div>
+  <div class="home-glow-2"></div>
+  <div class="home-content">
+
+    <div class="home-eyebrow">
+      ✦ Outil interne RC
+    </div>
+
+    <div class="cense-logo-hero">CENSE</div>
+
+    <h1 class="home-title">
+      Accompagnez vos clients<br><em>avec les bons outils</em>
+    </h1>
+
+    <p class="home-sub">
+      Quatre ressources pour préparer vos rendez-vous : recommandez l'offre adaptée, maîtrisez la réforme de facturation électronique 2026, comparez les offres côte à côte, ou guidez vos clients par leurs besoins.
+    </p>
+
+    <div class="home-cards" style="grid-template-columns: 1fr 1fr; max-width: 1000px;">
+
+      <!-- CARD A -->
+      <div class="home-card home-card-a" onclick="navigate('offres')">
+        <div class="card-number">01</div>
+        <span class="card-tag tag-a">Conseil offre</span>
+        <span class="card-big-icon">🗂️</span>
+        <div class="card-title-main">Conseiller l'offre la plus appropriée</div>
+        <p class="card-desc">Sélectionnez le profil de votre client et obtenez la recommandation d'offre avec le détail des fonctionnalités.</p>
+        <div class="card-cta">
+          Accéder à l'outil <span class="card-cta-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- CARD B -->
+      <div class="home-card home-card-b" onclick="navigate('facturation')">
+        <div class="card-number">02</div>
+        <span class="card-tag tag-b">Réforme 2026</span>
+        <span class="card-big-icon">⚡</span>
+        <div class="card-title-main">Savoir si mon client est concerné par la réforme</div>
+        <p class="card-desc">Cartographie complète des obligations par statut juridique : e-invoicing, e-reporting, calendrier, sanctions.</p>
+        <div class="card-cta">
+          Accéder à l'outil <span class="card-cta-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- CARD C -->
+      <div class="home-card home-card-c" onclick="navigate('comparaison')">
+        <div class="card-number">03</div>
+        <span class="card-tag tag-c">Tableau comparatif</span>
+        <span class="card-big-icon">📊</span>
+        <div class="card-title-main">Comparer les offres</div>
+        <p class="card-desc">Basic, Essentiel, Avancé, Pilotage — visualisez les différences fonctionnelles et tarifaires en un coup d'œil.</p>
+        <div class="card-cta">
+          Accéder à l'outil <span class="card-cta-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- CARD D -->
+      <div class="home-card home-card-a" onclick="navigate('besoins')" style="border-color:rgba(240,150,240,0.3)">
+        <div class="card-number">04</div>
+        <span class="card-tag tag-a">Arbre décisionnel</span>
+        <span class="card-big-icon">🎯</span>
+        <div class="card-title-main">Choisir la bonne offre selon les besoins client</div>
+        <p class="card-desc">Partez des besoins réels : cochez les fonctionnalités souhaitées et l'outil recommande automatiquement l'offre qui correspond.</p>
+        <div class="card-cta">
+          Accéder à l'outil <span class="card-cta-arrow">→</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="home-features">
+      <div class="home-feature"><span class="dot-f"></span>Mise à jour mars 2026</div>
+      <div class="home-feature"><span class="dot-f"></span>10 profils clients couverts</div>
+      <div class="home-feature"><span class="dot-f"></span>Scripts RC inclus</div>
+      <div class="home-feature"><span class="dot-f"></span>Sanctions & calendrier</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 1 — RECOMMANDATION OFFRES
+══════════════════════════════════════════════════════ -->
+<div id="page-offres" class="page">
+
+  <div class="p-header" style="position:relative;">
+    <button class="page-back-btn" onclick="navigateBack()">← Retour</button>
+    <div class="logo-label">Outil de recommandation</div>
+    <h1>Typologie de clients</h1>
+    <p>Sélectionnez le profil de votre client pour découvrir l'offre adaptée</p>
+  </div>
+  <div id="o-screen-home" class="o-screen active">
+    <p class="o-section-intro">Cliquez sur la catégorie qui correspond à votre client</p>
+    <div class="o-choices-grid" id="o-choices-container"></div>
+  </div>
+
+  <div id="o-screen-result" class="o-screen">
+    <button class="o-back-btn" onclick="oGoBack()">← Retour aux typologies</button>
+    <div id="o-result-content"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 2 — FACTURATION ÉLECTRONIQUE RC
+══════════════════════════════════════════════════════ -->
+<div id="page-facturation" class="page">
+
+  <div class="rc-topbar" style="position:relative;">
+    <button class="page-back-btn" style="position:static;margin-right:1rem;" onclick="navigateBack()">← Retour</button>
+    <span class="rc-topbar-title">⚡ Outil RC — Réforme Facturation Électronique</span>
+    <span class="rc-topbar-tag">Mise à jour mars 2026</span>
+  </div>
+
+  <div class="rc-hero">
+    <h1>Mon client est-il concerné par<br><span>la facturation électronique ?</span></h1>
+    <p class="rc-hero-sub">Outil de référence rapide pour les RC et cellules : obligations par statut juridique, cas particuliers, e-invoicing vs e-reporting.</p>
+    <div class="rc-hero-dates">
+      <div class="rc-date-pill"><span class="rc-dot rc-dot-orange"></span>1er sept. 2026 — Réception obligatoire pour TOUS + Émission GE/ETI</div>
+      <div class="rc-date-pill"><span class="rc-dot rc-dot-blue"></span>1er sept. 2027 — Émission obligatoire PME/TPE/Micro</div>
+    </div>
+  </div>
+
+  <div class="rc-question-bar">
+    <div class="rc-question-bar-title">🎯 Accès rapide par profil</div>
+    <div class="rc-question-tabs">
+      <button class="rc-qtab active" onclick="rcShowPanel('vue-ensemble')">Vue d'ensemble</button>
+      <button class="rc-qtab" onclick="rcShowPanel('sci')">SCI</button>
+      <button class="rc-qtab" onclick="rcShowPanel('holding')">Holding</button>
+      <button class="rc-qtab" onclick="rcShowPanel('lmnp')">Loueurs meublés</button>
+      <button class="rc-qtab" onclick="rcShowPanel('bnc')">BNC / Prof. libérales</button>
+      <button class="rc-qtab" onclick="rcShowPanel('sante')">Professions de santé</button>
+      <button class="rc-qtab" onclick="rcShowPanel('agri')">Agriculteurs</button>
+      <button class="rc-qtab" onclick="rcShowPanel('commerce')">Commerce</button>
+      <button class="rc-qtab" onclick="rcShowPanel('chr')">CHR</button>
+      <button class="rc-qtab" onclick="rcShowPanel('btp')">BTP</button>
+      <button class="rc-qtab" onclick="rcShowPanel('pharma')">Pharmacies</button>
+      <button class="rc-qtab" onclick="rcShowPanel('sanctions')">Sanctions</button>
+    </div>
+  </div>
+
+  <div class="rc-main-layout">
+
+    <!-- SIDEBAR -->
+    <div class="rc-sidebar">
+      <div class="rc-sidebar-header">Statuts juridiques</div>
+      <div class="rc-sidebar-list">
+        <div class="rc-sidebar-item active" onclick="rcShowPanel('vue-ensemble'); rcSetActive(this)"><span class="rc-sicon">📊</span> Vue d'ensemble</div>
+        <div class="rc-sidebar-divider"></div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('sci'); rcSetActive(this)"><span class="rc-sicon">🏛️</span> SCI</div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('holding'); rcSetActive(this)"><span class="rc-sicon">🏢</span> Holding</div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('lmnp'); rcSetActive(this)"><span class="rc-sicon">🏠</span> LMNP / LMP</div>
+        <div class="rc-sidebar-divider"></div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('bnc'); rcSetActive(this)"><span class="rc-sicon">⚖️</span> BNC / Prof. libérales</div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('sante'); rcSetActive(this)"><span class="rc-sicon">🩺</span> Professions de santé</div>
+        <div class="rc-sidebar-divider"></div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('agri'); rcSetActive(this)"><span class="rc-sicon">🌾</span> Agriculteurs</div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('commerce'); rcSetActive(this)"><span class="rc-sicon">🛍️</span> Commerce / Négoce</div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('chr'); rcSetActive(this)"><span class="rc-sicon">🍽️</span> CHR</div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('btp'); rcSetActive(this)"><span class="rc-sicon">🔨</span> BTP / Artisans</div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('pharma'); rcSetActive(this)"><span class="rc-sicon">💊</span> Pharmacies</div>
+        <div class="rc-sidebar-divider"></div>
+        <div class="rc-sidebar-item" onclick="rcShowPanel('sanctions'); rcSetActive(this)"><span class="rc-sicon">⚠️</span> Sanctions</div>
+      </div>
+    </div>
+
+    <!-- CONTENT PANELS -->
+    <div class="rc-content-area">
+
+      <!-- VUE D'ENSEMBLE -->
+      <div id="rc-panel-vue-ensemble" class="rc-panel active">
+        <div class="rc-info-card">
+          <h4>Calendrier de la réforme</h4>
+          <div class="rc-timeline-item">
+            <div class="rc-tl-dot orange">26</div>
+            <div class="rc-tl-text"><strong>1er septembre 2026</strong><span>Réception obligatoire pour TOUS. Émission + e-reporting pour GE et ETI.</span></div>
+          </div>
+          <div class="rc-timeline-item">
+            <div class="rc-tl-dot blue">27</div>
+            <div class="rc-tl-text"><strong>1er septembre 2027</strong><span>Émission obligatoire pour PME, TPE et micro-entreprises.</span></div>
+          </div>
+        </div>
+        <div class="rc-summary-table-wrap">
+          <table>
+            <thead><tr><th>Statut / Profil</th><th>Réception</th><th>Émission B2B</th><th>E-reporting</th><th>Cas particuliers</th></tr></thead>
+            <tbody>
+              <tr class="rc-clickable" onclick="rcShowPanel('sci');rcSetActiveByPanel('sci')"><td><strong>SCI assujettie TVA</strong><br><span style="font-size:0.7rem;color:#7A5A8A">Locaux pro aménagés, parking, para-hôtellerie</span></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-yes">✓ GE 2026 / PME 2027</span></td><td><span class="rc-verdict rc-v-yes">✓ Oui</span></td><td>E-rep. paiement si prestation de services</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('sci');rcSetActiveByPanel('sci')"><td><strong>SCI non assujettie TVA</strong><br><span style="font-size:0.7rem;color:#7A5A8A">Location nue habitation, SCI familiale, locaux nus pro sans option</span></td><td><span class="rc-verdict rc-v-no">✗ Non concernée</span></td><td><span class="rc-verdict rc-v-no">✗ Non</span></td><td><span class="rc-verdict rc-v-no">✗ Non</span></td><td>⚠️ Hors champ total</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('holding');rcSetActiveByPanel('holding')"><td><strong>Holding animatrice (TVA)</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-yes">✓ Mgmt fees</span></td><td><span class="rc-verdict rc-v-yes">✓ Oui</span></td><td>Management fees = e-invoicing</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('holding');rcSetActiveByPanel('holding')"><td><strong>Holding passive</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-no">✗ Non</span></td><td><span class="rc-verdict rc-v-no">✗ Non</span></td><td>Dividendes = hors champ</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('lmnp');rcSetActiveByPanel('lmnp')"><td><strong>LMNP / LMP (exo. art. 261 D)</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-no">✗ Non</span></td><td><span class="rc-verdict rc-v-no">✗ Non</span></td><td>Location meublée hors champ</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('bnc');rcSetActiveByPanel('bnc')"><td><strong>BNC / Prof. lib. (assujetti TVA)</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-yes">✓ B2B 2027</span></td><td><span class="rc-verdict rc-v-yes">✓ B2C</span></td><td>TVA encaissement = données paiement</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('sante');rcSetActiveByPanel('sante')"><td><strong>Médecins / Kinés / Infirmiers</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-no">✗ Soins exo.</span></td><td><span class="rc-verdict rc-v-partial">~ E-rep. B2C</span></td><td>Actes art. 261 CGI hors champ</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('agri');rcSetActiveByPanel('agri')"><td><strong>Agriculteurs (Régime Réel)</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-yes">✓ 2027</span></td><td><span class="rc-verdict rc-v-yes">✓ Ventes B2C</span></td><td>RFA : réception seule</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('commerce');rcSetActiveByPanel('commerce')"><td><strong>Commerce de détail</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-conditional">~ B2B seul.</span></td><td><span class="rc-verdict rc-v-yes">✓ B2C obligatoire</span></td><td>Majorité ventes = particuliers</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('chr');rcSetActiveByPanel('chr')"><td><strong>CHR</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-conditional">~ B2B seul.</span></td><td><span class="rc-verdict rc-v-yes">✓ B2C (tickets Z)</span></td><td>Tickets Z de caisse</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('btp');rcSetActiveByPanel('btp')"><td><strong>BTP / Artisans</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-yes">✓ 2027</span></td><td><span class="rc-verdict rc-v-yes">✓ B2C</span></td><td>Autoliquidation TVA sous-traitance</td></tr>
+              <tr class="rc-clickable" onclick="rcShowPanel('pharma');rcSetActiveByPanel('pharma')"><td><strong>Pharmacies</strong></td><td><span class="rc-verdict rc-v-yes">✓ Sept 2026</span></td><td><span class="rc-verdict rc-v-conditional">~ B2B (EHPAD…)</span></td><td><span class="rc-verdict rc-v-yes">✓ Ventes comptoir</span></td><td>LGO à adapter</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rc-alert-box info"><span class="rc-alert-icon">ℹ️</span><div><strong>Rappel clé :</strong> Le critère déterminant est toujours <strong>l'assujettissement à la TVA</strong>. Une entité non assujettie (ex. SCI familiale, location nue) n'est <strong>pas concernée du tout</strong> par la réforme. Un professionnel assujetti mais en franchise de base reste assujetti et est donc dans le champ (réception + émission + e-reporting).</div></div>
+      </div>
+
+      <!-- SCI -->
+      <div id="rc-panel-sci" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">🏛️</span><div class="rc-status-card-header-text"><h2>SCI — Société Civile Immobilière</h2><p>Source : Finances Publiques, janvier 2026 — Analyse obligatoire au cas par cas</p></div></div>
+
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-conditional">⚡ Si assujettie TVA</span><div class="rc-obli-cell-date">Dès le 1er sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEF0E5"><div class="rc-obli-cell-title" style="color:#C85D00">Émission B2B</div><span class="rc-verdict rc-v-conditional">⚡ Si assujettie TVA</span><div class="rc-obli-cell-date">GE/ETI : 2026 · PME : 2027</div></div>
+            <div class="rc-obli-cell" style="background:#EEF2FF"><div class="rc-obli-cell-title" style="color:#1D4ED8">E-reporting</div><span class="rc-verdict rc-v-conditional">⚡ Si assujettie TVA</span><div class="rc-obli-cell-date">Clients non assujettis / inter.</div></div>
+          </div>
+
+          <div class="rc-details-section">
+            <div class="rc-alert-box warn"><span class="rc-alert-icon">⚠️</span><div><strong>Principe fondamental (source DGFiP) :</strong> L'obligation varie <strong>uniquement en fonction de l'assujettissement à la TVA</strong>. Si la SCI n'est pas assujettie à la TVA, elle n'est <strong>pas concernée par la réforme</strong> — ni réception, ni émission, ni e-reporting.</div></div>
+          </div>
+
+          <div class="rc-details-section">
+            <h3>Tableau officiel — 8 situations (Finances Publiques, jan. 2026)</h3>
+
+            <style>
+              .sci-table { width:100%; border-collapse:collapse; font-size:0.76rem; margin-top:0.5rem; }
+              .sci-table th { background:#2D0B3E; color:white; padding:0.5rem 0.6rem; text-align:left; font-family:'Syne',sans-serif; font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase; }
+              .sci-table td { padding:0.5rem 0.6rem; border-bottom:1px solid #E8C0E8; vertical-align:middle; line-height:1.35; }
+              .sci-table tr:last-child td { border-bottom:none; }
+              .sci-table tr:hover td { background:rgba(240,150,240,0.06); }
+              .sci-table .si { color:#2D6A4F; font-weight:700; font-size:0.9rem; }
+              .sci-table .non { color:#B91C1C; font-weight:700; font-size:0.9rem; }
+              .sci-table .opt { color:#C85D00; font-size:0.7rem; font-style:italic; padding:0.15rem 0.4rem; background:#FEF0E5; border-radius:4px; display:inline-block; }
+              .sci-table .nature { font-weight:500; color:#2D0B3E; }
+              .sci-table .sub { font-size:0.68rem; color:#7A5A8A; }
+            </style>
+
+            <table class="sci-table">
+              <thead>
+                <tr>
+                  <th>Nature de l'activité</th>
+                  <th>Option TVA</th>
+                  <th>Réception</th>
+                  <th>Émission B2B</th>
+                  <th>E-rep. transaction</th>
+                  <th>E-rep. paiement</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="nature">Mise à disposition gratuite à des associés</div><div class="sub">Ex. SCI familiale, concubinage</div></td>
+                  <td>—</td>
+                  <td><span class="non">✗</span></td><td><span class="non">✗</span></td><td><span class="non">✗</span></td><td><span class="non">✗</span></td>
+                </tr>
+                <tr>
+                  <td><div class="nature">Location de locaux nus à usage d'habitation</div></td>
+                  <td>—</td>
+                  <td><span class="non">✗</span></td><td><span class="non">✗</span></td><td><span class="non">✗</span></td><td><span class="non">✗</span></td>
+                </tr>
+                <tr>
+                  <td><div class="nature">Location de locaux meublés à usage d'habitation</div><div class="sub">Sans prestations para-hôtelières</div></td>
+                  <td>—</td>
+                  <td><span class="non">✗</span></td><td><span class="non">✗</span></td><td><span class="non">✗</span></td><td><span class="non">✗</span></td>
+                </tr>
+                <tr>
+                  <td><div class="nature">Location de locaux meublés avec prestations para-hôtelières</div><div class="sub">≥ 3 prestations accessoires (petit déj., nettoyage, linge…)</div></td>
+                  <td><span class="opt">De plein droit</span></td>
+                  <td><span class="si">✓</span></td><td><span class="si">✓</span></td><td><span class="si">✓</span></td><td><span class="si">✓</span></td>
+                </tr>
+                <tr>
+                  <td><div class="nature">Location de locaux nus à usage professionnel</div><div class="sub">Sans option TVA</div></td>
+                  <td><span class="opt">Sans option</span></td>
+                  <td><span class="non">✗</span></td><td><span class="non">✗</span></td><td><span class="non">✗</span></td><td><span class="non">✗</span></td>
+                </tr>
+                <tr>
+                  <td><div class="nature">Location de locaux nus à usage professionnel</div><div class="sub">Avec option TVA</div></td>
+                  <td><span class="opt">Avec option</span></td>
+                  <td><span class="si">✓</span></td><td><span class="si">✓</span></td><td><span class="si">✓</span></td><td><span class="si">✓</span></td>
+                </tr>
+                <tr>
+                  <td><div class="nature">Location de locaux aménagés à usage professionnel</div></td>
+                  <td><span class="opt">De plein droit</span></td>
+                  <td><span class="si">✓</span></td><td><span class="si">✓</span></td><td><span class="si">✓</span></td><td><span class="si">✓</span></td>
+                </tr>
+                <tr>
+                  <td><div class="nature">Location de places de stationnement</div><div class="sub">Hors parking accessoire à une location exonérée</div></td>
+                  <td><span class="opt">De plein droit</span></td>
+                  <td><span class="si">✓</span></td><td><span class="si">✓</span></td><td><span class="si">✓</span></td><td><span class="si">✓</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rc-details-section">
+            <h3>Précisions sur les flux (SCI assujettie TVA)</h3>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Client assujetti TVA établi en France (B2B)</div><div class="rc-case-row-sub">Ex. locataire entreprise</div></div><span class="rc-verdict rc-v-yes">E-invoicing ✓</span><span class="rc-verdict rc-v-no">E-reporting ✗</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Client non assujetti ou assujetti à l'international (B2C / export)</div><div class="rc-case-row-sub">Ex. particulier, entreprise étrangère</div></div><span class="rc-verdict rc-v-no">E-invoicing ✗</span><span class="rc-verdict rc-v-yes">E-rep. transaction ✓</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Toute prestation de services (sauf option TVA sur débits)</div><div class="rc-case-row-sub">Applicable quel que soit le client</div></div><span class="rc-verdict rc-v-yes">E-rep. paiement ✓</span><span class="rc-verdict rc-v-no">Sauf option débits</span></div>
+          </div>
+
+          <div class="rc-details-section">
+            <div class="rc-alert-box info"><span class="rc-alert-icon">⚖️</span><div><strong>Doctrine fiscale (BOI-TVA-IMM-10-10-10-10) :</strong> L'assujettissement de la SCI à la TVA dépend de <em>circonstances de fait</em> à analyser au cas par cas. La simple perception de loyers ne suffit pas à caractériser une activité économique imposable à la TVA.</div></div>
+            <div class="rc-alert-box info" style="margin-top:0.5rem"><span class="rc-alert-icon">💬</span><div><strong>Script RC :</strong> « La réforme ne concerne votre SCI que si elle est assujettie à la TVA. Si vous louez des logements nus ou laissez le bien à disposition de vos associés, vous n'êtes pas concerné. Si vous louez des locaux professionnels aménagés ou avec des services hôteliers, votre SCI est dans le champ dès septembre 2026. »</div></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- HOLDING -->
+      <div id="rc-panel-holding" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">🏢</span><div class="rc-status-card-header-text"><h2>Holding / SCI Holding</h2><p>Animatrice vs Passive — Deux situations très différentes</p></div></div>
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-yes">✓ Toutes</span><div class="rc-obli-cell-date">Dès sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEF0E5"><div class="rc-obli-cell-title" style="color:#C85D00">Émission</div><span class="rc-verdict rc-v-conditional">⚡ Animatrice seule</span><div class="rc-obli-cell-date">Management fees</div></div>
+            <div class="rc-obli-cell" style="background:#EEF2FF"><div class="rc-obli-cell-title" style="color:#1D4ED8">E-reporting</div><span class="rc-verdict rc-v-conditional">⚡ Si activité TVA</span><div class="rc-obli-cell-date">Flux intragroupe taxés</div></div>
+          </div>
+          <div class="rc-details-section">
+            <h3>Cas par cas</h3>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Holding animatrice — facture des management fees</div><div class="rc-case-row-sub">Assujettie TVA sur cette prestation de services</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">Émission ✓</span><span class="rc-verdict rc-v-yes">E-reporting ✓</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Holding passive — perçoit uniquement des dividendes</div><div class="rc-case-row-sub">Non assujettie TVA sur dividendes (hors champ)</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-no">Émission ✗</span><span class="rc-verdict rc-v-no">E-reporting ✗</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Holding PME dont une filiale est ETI</div><div class="rc-case-row-sub">La filiale ETI exige des e-invoices dès 2026</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">Émission ✓ dès 2026</span><span class="rc-verdict rc-v-yes">E-reporting ✓</span></div>
+          </div>
+          <div class="rc-details-section"><div class="rc-alert-box warn"><span class="rc-alert-icon">⚠️</span><div><strong>Piège calendrier :</strong> Une holding PME devrait théoriquement n'émettre qu'en 2027, mais si ses filiales sont ETI, elles exigeront des e-invoices dès 2026. Elle doit s'équiper <strong>en pratique dès sept. 2026</strong>.</div></div></div>
+        </div>
+      </div>
+
+      <!-- LMNP -->
+      <div id="rc-panel-lmnp" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">🏠</span><div class="rc-status-card-header-text"><h2>Loueurs en Meublé — LMNP / LMP</h2><p>Location meublée classique vs para-hôtellerie</p></div></div>
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-yes">✓ Tous</span><div class="rc-obli-cell-date">Dès sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEE8E8"><div class="rc-obli-cell-title" style="color:#B91C1C">Émission</div><span class="rc-verdict rc-v-no">✗ En général</span><div class="rc-obli-cell-date">Exonéré art. 261 D CGI</div></div>
+            <div class="rc-obli-cell" style="background:#FEE8E8"><div class="rc-obli-cell-title" style="color:#B91C1C">E-reporting</div><span class="rc-verdict rc-v-no">✗ En général</span><div class="rc-obli-cell-date">Sauf para-hôtellerie TVA</div></div>
+          </div>
+          <div class="rc-details-section">
+            <h3>Cas par cas</h3>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">LMNP classique — location meublée à des particuliers</div><div class="rc-case-row-sub">Exonéré TVA (art. 261 D CGI) — hors champ émission</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-no">Émission ✗</span><span class="rc-verdict rc-v-no">E-reporting ✗</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Para-hôtellerie (3 prestations ou plus)</div><div class="rc-case-row-sub">Assujettie TVA — pleinement dans le champ</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">Émission ✓</span><span class="rc-verdict rc-v-yes">E-reporting ✓</span></div>
+          </div>
+          <div class="rc-details-section"><div class="rc-alert-box info"><span class="rc-alert-icon">💬</span><div><strong>Script RC :</strong> « Si vous louez meublé à un particulier, pas d'obligation d'émission. Mais vous devez pouvoir recevoir les factures électroniques de vos fournisseurs dès septembre 2026. »</div></div></div>
+        </div>
+      </div>
+
+      <!-- BNC -->
+      <div id="rc-panel-bnc" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">⚖️</span><div class="rc-status-card-header-text"><h2>BNC / Professions Libérales</h2><p>Consultants, avocats, architectes, experts, formateurs…</p></div></div>
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-yes">✓ Tous</span><div class="rc-obli-cell-date">Dès sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEF0E5"><div class="rc-obli-cell-title" style="color:#C85D00">Émission B2B</div><span class="rc-verdict rc-v-yes">✓ Sept. 2027</span><div class="rc-obli-cell-date">Factures à entreprises</div></div>
+            <div class="rc-obli-cell" style="background:#EEF2FF"><div class="rc-obli-cell-title" style="color:#1D4ED8">E-reporting</div><span class="rc-verdict rc-v-yes">✓ B2C</span><div class="rc-obli-cell-date">+ Données de paiement</div></div>
+          </div>
+          <div class="rc-details-section">
+            <h3>Cas par cas</h3>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">BNC assujetti TVA — clients entreprises (B2B)</div><div class="rc-case-row-sub">Consultant, formateur, avocat non exonéré…</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">Émission ✓ (2027)</span><span class="rc-verdict rc-v-yes">E-reporting ✓</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">BNC en franchise de base TVA</div><div class="rc-case-row-sub">Reste assujetti — mêmes obligations</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">Émission ✓ (2027)</span><span class="rc-verdict rc-v-yes">E-reporting ✓</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Rétrocessions d'honoraires entre confrères</div><div class="rc-case-row-sub">Flux B2B — e-invoicing obligatoire</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">E-invoicing ✓</span><span class="rc-verdict rc-v-no">E-reporting ✗</span></div>
+          </div>
+          <div class="rc-details-section"><div class="rc-alert-box warn"><span class="rc-alert-icon">⚠️</span><div><strong>Point clé BNC :</strong> La <strong>TVA à l'encaissement</strong> impose une obligation de transmission des <em>données de paiement</em>. Le logiciel doit gérer les statuts de paiement sur les factures.</div></div></div>
+        </div>
+      </div>
+
+      <!-- SANTÉ -->
+      <div id="rc-panel-sante" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">🩺</span><div class="rc-status-card-header-text"><h2>Professions de Santé</h2><p>Médecins, kinés, infirmiers, ostéopathes, dentistes…</p></div></div>
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-yes">✓ Tous</span><div class="rc-obli-cell-date">Dès sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEE8E8"><div class="rc-obli-cell-title" style="color:#B91C1C">Émission soins</div><span class="rc-verdict rc-v-no">✗ Actes exonérés</span><div class="rc-obli-cell-date">Art. 261-4 CGI</div></div>
+            <div class="rc-obli-cell" style="background:#EEF2FF"><div class="rc-obli-cell-title" style="color:#1D4ED8">E-reporting</div><span class="rc-verdict rc-v-partial">~ Selon activité</span><div class="rc-obli-cell-date">CPAM → e-invoicing</div></div>
+          </div>
+          <div class="rc-details-section">
+            <h3>Cas par cas</h3>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Consultations et actes de soins aux patients</div><div class="rc-case-row-sub">Exonérés TVA (art. 261-4 CGI)</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-no">E-invoicing ✗</span><span class="rc-verdict rc-v-reporting">E-reporting B2C ✓</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Facturation à la CPAM / mutuelles (tiers payant)</div><div class="rc-case-row-sub">Considérée comme B2B entre assujettis</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">E-invoicing ✓</span><span class="rc-verdict rc-v-no">E-reporting ✗</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Actes non-exonérés (chirurgie esthétique, expertises)</div><div class="rc-case-row-sub">Soumis TVA — régime normal</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">E-invoicing ✓ B2B</span><span class="rc-verdict rc-v-yes">E-reporting ✓ B2C</span></div>
+          </div>
+          <div class="rc-details-section"><div class="rc-alert-box info"><span class="rc-alert-icon">💬</span><div><strong>Script RC :</strong> « Vos actes de soins sont exonérés donc pas d'obligation d'émission pour ces actes. Mais vous devez recevoir les factures fournisseurs dès 2026, et votre logiciel médical doit transmettre les données de transactions. »</div></div></div>
+        </div>
+      </div>
+
+      <!-- AGRI -->
+      <div id="rc-panel-agri" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">🌾</span><div class="rc-status-card-header-text"><h2>Agriculteurs</h2><p>Régime Réel, Micro-BA, RFA — EARL, GAEC, SCEA…</p></div></div>
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-yes">✓ Tous</span><div class="rc-obli-cell-date">Dès sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEF0E5"><div class="rc-obli-cell-title" style="color:#C85D00">Émission</div><span class="rc-verdict rc-v-yes">✓ Régime Réel</span><div class="rc-obli-cell-date">Sept. 2027 TPE/PME</div></div>
+            <div class="rc-obli-cell" style="background:#EEF2FF"><div class="rc-obli-cell-title" style="color:#1D4ED8">E-reporting</div><span class="rc-verdict rc-v-yes">✓ Ventes B2C</span><div class="rc-obli-cell-date">Vente directe particuliers</div></div>
+          </div>
+          <div class="rc-details-section">
+            <h3>Cas par cas</h3>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Régime Réel — ventes B2B (coopératives, revendeurs pro)</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">Émission ✓ 2027</span><span class="rc-verdict rc-v-yes">E-reporting ✓</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Régime Forfaitaire Agricole (RFA)</div><div class="rc-case-row-sub">Réception seule</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-no">Émission ✗</span><span class="rc-verdict rc-v-no">E-reporting ✗</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Vente directe aux particuliers (marché, AMAP…)</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-no">E-invoicing ✗</span><span class="rc-verdict rc-v-reporting">E-reporting ✓</span></div>
+          </div>
+          <div class="rc-details-section"><div class="rc-alert-box warn"><span class="rc-alert-icon">⚠️</span><div><strong>Franchise TVA ≠ dispense :</strong> Même en franchise, un agriculteur reste assujetti. Il doit recevoir dès 2026 et émettre via plateforme dès 2027.</div></div></div>
+        </div>
+      </div>
+
+      <!-- COMMERCE -->
+      <div id="rc-panel-commerce" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">🛍️</span><div class="rc-status-card-header-text"><h2>Commerce de Détail / Grossiste / Négoce</h2><p>Flux mixtes B2B et B2C — E-reporting central</p></div></div>
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-yes">✓ Tous</span><div class="rc-obli-cell-date">Dès sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEF0E5"><div class="rc-obli-cell-title" style="color:#C85D00">Émission B2B</div><span class="rc-verdict rc-v-yes">✓ Clients pro</span><div class="rc-obli-cell-date">Sept. 2027 pour PME</div></div>
+            <div class="rc-obli-cell" style="background:#EEF2FF"><div class="rc-obli-cell-title" style="color:#1D4ED8">E-reporting</div><span class="rc-verdict rc-v-yes">✓ Ventes B2C</span><div class="rc-obli-cell-date">Transmission données caisses</div></div>
+          </div>
+          <div class="rc-details-section">
+            <div class="rc-alert-box info"><span class="rc-alert-icon">ℹ️</span><div>Pour le <strong>commerce de détail</strong>, la majorité des ventes concerne des particuliers. Ces ventes ne font pas l'objet d'e-invoicing mais d'<strong>e-reporting</strong> : transmission périodique des données de vente via le logiciel de caisse.</div></div>
+            <div class="rc-alert-box info" style="margin-top:0.5rem"><span class="rc-alert-icon">ℹ️</span><div>Pour les <strong>grossistes et négociants</strong>, l'essentiel des flux est B2B. L'e-invoicing s'applique pleinement avec les nouvelles mentions obligatoires (SIREN client, nature des opérations).</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHR -->
+      <div id="rc-panel-chr" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">🍽️</span><div class="rc-status-card-header-text"><h2>CHR — Hôtels, Cafés, Restaurants</h2><p>Activité majoritairement B2C — Spécificité tickets Z</p></div></div>
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-yes">✓ Tous</span><div class="rc-obli-cell-date">Dès sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEF0E5"><div class="rc-obli-cell-title" style="color:#C85D00">Émission B2B</div><span class="rc-verdict rc-v-conditional">~ Clients pro seul.</span><div class="rc-obli-cell-date">Séminaires, événements</div></div>
+            <div class="rc-obli-cell" style="background:#EEF2FF"><div class="rc-obli-cell-title" style="color:#1D4ED8">E-reporting</div><span class="rc-verdict rc-v-yes">✓ Obligatoire B2C</span><div class="rc-obli-cell-date">Via tickets Z de caisse</div></div>
+          </div>
+          <div class="rc-details-section">
+            <div class="rc-alert-box warn"><span class="rc-alert-icon">⚠️</span><div><strong>Ticket Z :</strong> Les restaurants n'émettent pas de facture individuelle. L'e-reporting B2C se fait via la transmission des <strong>récapitulatifs journaliers (tickets Z)</strong>. Le logiciel de caisse doit être compatible avec une plateforme agréée.</div></div>
+            <div class="rc-alert-box info" style="margin-top:0.5rem"><span class="rc-alert-icon">💬</span><div><strong>Script RC :</strong> « Pour vos ventes au comptoir, votre logiciel de caisse devra transmettre automatiquement vos données de ventes journalières à l'administration dès 2027. »</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BTP -->
+      <div id="rc-panel-btp" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">🔨</span><div class="rc-status-card-header-text"><h2>BTP / Artisans du Bâtiment</h2><p>Autoliquidation TVA en sous-traitance — Point de vigilance</p></div></div>
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-yes">✓ Tous</span><div class="rc-obli-cell-date">Dès sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEF0E5"><div class="rc-obli-cell-title" style="color:#C85D00">Émission</div><span class="rc-verdict rc-v-yes">✓ Sept. 2027</span><div class="rc-obli-cell-date">PME/TPE artisans</div></div>
+            <div class="rc-obli-cell" style="background:#EEF2FF"><div class="rc-obli-cell-title" style="color:#1D4ED8">E-reporting</div><span class="rc-verdict rc-v-yes">✓ Travaux B2C</span><div class="rc-obli-cell-date">Travaux particuliers</div></div>
+          </div>
+          <div class="rc-details-section">
+            <h3>Cas par cas</h3>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Factures entre entreprises (promotion immobilière…)</div><div class="rc-case-row-sub">E-invoicing B2B standard</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">E-invoicing ✓</span><span class="rc-verdict rc-v-no">E-reporting ✗</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Sous-traitance BTP — autoliquidation TVA</div><div class="rc-case-row-sub">Le preneur déclare la TVA — pas de TVA sur facture</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">E-invoicing ✓ (sans TVA)</span><span class="rc-verdict rc-v-no">E-rep. paiement ✗</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Travaux pour particuliers (rénovation…)</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-no">E-invoicing ✗</span><span class="rc-verdict rc-v-reporting">E-reporting ✓</span></div>
+          </div>
+          <div class="rc-details-section"><div class="rc-alert-box warn"><span class="rc-alert-icon">⚠️</span><div><strong>Autoliquidation TVA (art. 283-2 CGI) :</strong> Ces factures entrent dans le champ de l'e-invoicing mais sans TVA collectée. L'obligation de transmission des données de paiement ne s'applique pas.</div></div></div>
+        </div>
+      </div>
+
+      <!-- PHARMA -->
+      <div id="rc-panel-pharma" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">💊</span><div class="rc-status-card-header-text"><h2>Pharmacies</h2><p>Mix soins exonérés / parapharmacie / B2B (EHPAD, cliniques)</p></div></div>
+          <div class="rc-obli-matrix">
+            <div class="rc-obli-cell" style="background:#EAF4EE"><div class="rc-obli-cell-title" style="color:#2D6A4F">Réception</div><span class="rc-verdict rc-v-yes">✓ Toutes</span><div class="rc-obli-cell-date">Dès sept. 2026</div></div>
+            <div class="rc-obli-cell" style="background:#FEF0E5"><div class="rc-obli-cell-title" style="color:#C85D00">Émission</div><span class="rc-verdict rc-v-conditional">~ Selon client</span><div class="rc-obli-cell-date">B2B (EHPAD…) : e-invoicing</div></div>
+            <div class="rc-obli-cell" style="background:#EEF2FF"><div class="rc-obli-cell-title" style="color:#1D4ED8">E-reporting</div><span class="rc-verdict rc-v-yes">✓ Comptoir</span><div class="rc-obli-cell-date">Ventes particuliers via LGO</div></div>
+          </div>
+          <div class="rc-details-section">
+            <h3>Cas par cas</h3>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Ventes médicaments remboursables (tiers payant CPAM)</div><div class="rc-case-row-sub">Flux CPAM/mutuelles considéré B2B</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">E-invoicing ✓</span><span class="rc-verdict rc-v-no">E-rep. normal ✗</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Ventes comptoir à des particuliers (parapharmacie)</div><div class="rc-case-row-sub">Soumises TVA — e-reporting via logiciel de caisse</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-no">E-invoicing ✗</span><span class="rc-verdict rc-v-reporting">E-reporting ✓</span></div>
+            <div class="rc-case-row"><div><div class="rc-case-row-label">Livraisons B2B à des EHPAD, cliniques</div></div><span class="rc-verdict rc-v-yes">Réception ✓</span><span class="rc-verdict rc-v-yes">E-invoicing ✓</span><span class="rc-verdict rc-v-no">E-reporting ✗</span></div>
+          </div>
+          <div class="rc-details-section"><div class="rc-alert-box warn"><span class="rc-alert-icon">⚠️</span><div><strong>LGO à mettre à jour :</strong> Le Logiciel de Gestion d'Officine doit générer des fichiers Factur-X et se connecter à une plateforme agréée. La réforme ne modifie pas les flux CPAM existants mais requiert une adaptation de l'outil.</div></div></div>
+        </div>
+      </div>
+
+      <!-- SANCTIONS -->
+      <div id="rc-panel-sanctions" class="rc-panel">
+        <div class="rc-status-card">
+          <div class="rc-status-card-header"><span class="rc-big-icon">⚠️</span><div class="rc-status-card-header-text"><h2>Sanctions & Non-conformité</h2><p>Arguments pour convaincre les clients récalcitrants</p></div></div>
+          <div class="rc-details-section">
+            <h3>Amendes prévues (Loi de finances 2024 — Art. 91)</h3>
+            <div class="rc-sanctions">
+              <div class="rc-sanction-item"><div class="rc-amount">500 €</div><div class="rc-label">Absence de plateforme agréée dès le 01/09/2026</div></div>
+              <div class="rc-sanction-item"><div class="rc-amount">15 €</div><div class="rc-label">Par facture non transmise en format électronique</div></div>
+              <div class="rc-sanction-item"><div class="rc-amount">250 €</div><div class="rc-label">Par manquement d'e-reporting</div></div>
+            </div>
+            <div class="rc-alert-box danger" style="margin-top:0.8rem"><span class="rc-alert-icon">🔴</span><div><strong>Plafonds annuels :</strong> 15 000 € / an pour les factures non conformes. 15 000 € / an pour les manquements d'e-reporting. + 1 000 € tous les 3 mois si l'absence de plateforme persiste.</div></div>
+            <div class="rc-alert-box success" style="margin-top:0.5rem"><span class="rc-alert-icon">✅</span><div><strong>Action immédiate :</strong> Toutes les entreprises doivent <strong>choisir une plateforme agréée</strong> avant le 1er septembre 2026. Liste disponible sur impots.gouv.fr.</div></div>
+          </div>
+          <div class="rc-details-section">
+            <h3>Nouvelles mentions obligatoires sur les factures (dès 01/09/2026)</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.5rem">
+              <div style="background:#FDF0FD;border-radius:8px;padding:0.65rem;font-size:0.79rem;">📌 SIREN du client</div>
+              <div style="background:#FDF0FD;border-radius:8px;padding:0.65rem;font-size:0.79rem;">📌 Adresse de livraison complète</div>
+              <div style="background:#FDF0FD;border-radius:8px;padding:0.65rem;font-size:0.79rem;">📌 Nature de l'opération (vente / prestation / mixte)</div>
+              <div style="background:#FDF0FD;border-radius:8px;padding:0.65rem;font-size:0.79rem;">📌 Option TVA sur les débits (si applicable)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /rc-content-area -->
+  </div><!-- /rc-main-layout -->
+</div><!-- /page-facturation -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 3 — COMPARAISON DES OFFRES
+══════════════════════════════════════════════════════ -->
+<div id="page-comparaison" class="page">
+
+  <div class="cmp-header" style="position:relative;">
+    <button class="page-back-btn" onclick="navigateBack()">← Retour</button>
+    <div class="logo-label">Tableau comparatif</div>
+    <h1>Comparer les offres</h1>
+    <p>4 offres pour tous les profils — Basic à Pilotage</p>
+  </div>
+  <div class="cmp-note">* Offre Essentiel à 9€ HT/mois pour les SCI, Holding, BNC et LMNP &nbsp;·&nbsp; Version 1 — mise à jour 11/02/2026 &nbsp;·&nbsp; Document à usage interne uniquement</div>
+
+  <div class="cmp-wrapper">
+
+    <!-- PRICING STRIP (sticky) -->
+    <div class="cmp-pricing-strip">
+      <div class="cmp-pricing-label"><span>Fonctionnalités</span></div>
+
+      <div class="cmp-offer-col">
+        <div class="cmp-offer-name">Basic</div>
+        <div class="cmp-offer-price">Offert</div>
+        <div class="cmp-offer-price-sub">&nbsp;</div>
+      </div>
+
+      <div class="cmp-offer-col highlight">
+        <div class="cmp-offer-name">Essentiel</div>
+        <div class="cmp-offer-price">29€</div>
+        <div class="cmp-offer-price-sub">HT / mois *</div>
+      </div>
+
+      <div class="cmp-offer-col">
+        <div class="cmp-offer-name">Avancé</div>
+        <div class="cmp-offer-price">49€</div>
+        <div class="cmp-offer-price-sub">HT / mois</div>
+      </div>
+
+      <div class="cmp-offer-col">
+        <div class="cmp-offer-name">Pilotage</div>
+        <div class="cmp-offer-price">99€</div>
+        <div class="cmp-offer-price-sub">HT / mois</div>
+      </div>
+    </div>
+
+    <!-- ── PILOTER EN AUTONOMIE ── -->
+    <div class="cmp-section-header"><div class="cmp-section-title">Piloter en autonomie</div></div>
+
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Dashboard de suivi des factures</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Tableau de bord avancé avec indicateurs personnalisés</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Prévisionnel, Business Plan</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+
+    <!-- ── PAYER / ENCAISSER ── -->
+    <div class="cmp-section-header"><div class="cmp-section-title">Payer / Encaisser</div></div>
+
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Compte Pro (IBAN + 1ère carte)</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-tag-offert">Offert</span></div>
+      <div class="cmp-cell"><span class="cmp-tag-offert">Offert</span></div>
+      <div class="cmp-cell"><span class="cmp-tag-offert">Offert</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Initiation de paiements / prélèvements</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Encaissement / Décaissement / Suivi de caisse</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Collecte et paiement des notes de frais</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+
+    <!-- ── COLLABORER ── -->
+    <div class="cmp-section-header"><div class="cmp-section-title">Collaborer</div></div>
+
+    <div class="cmp-row">
+      <div class="cmp-feature-name">1 accès utilisateur pour le/la dirigeant(e)</div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Messagerie, notifications</div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Accès aux livrables de mon expert-comptable</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">2 accès invités</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+
+    <!-- ── GÉRER MES VENTES ── -->
+    <div class="cmp-section-header"><div class="cmp-section-title">Gérer mes ventes</div></div>
+
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Édition de devis et factures</div>
+      <div class="cmp-cell"><span class="cmp-text">Simple (3/mois)</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-bold">Simple illimité</span></div>
+      <div class="cmp-cell"><span class="cmp-bold">Avancé illimité</span></div>
+      <div class="cmp-cell"><span class="cmp-bold">Avancé illimité</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Interconnexion avec logiciel de facturation</div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Relances automatiques des impayés</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Bons de commandes, livraisons &amp; gestion des ventes et stocks</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+
+    <!-- ── MA PLATEFORME ── -->
+    <div class="cmp-section-header"><div class="cmp-section-title">Ma plateforme pour être conforme et serein</div></div>
+
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Envoi / Réception de factures (e-reporting / e-invoicing)</div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Centralisation des factures et partage à mon expert-comptable</div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Agrégation bancaire</div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Coffre-fort à valeur probante</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-feature-name">Trousseau de mots de passe</div>
+      <div class="cmp-cell"><span class="cmp-no">—</span></div>
+      <div class="cmp-cell col-highlight"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+      <div class="cmp-cell"><span class="cmp-yes">✓</span></div>
+    </div>
+
+    <!-- ── OPTIONS & MARKETPLACE ── -->
+    <div class="cmp-extras">
+      <div class="cmp-extra-box">
+        <div class="cmp-extra-box-header">⊕ Options <span class="pill">À partir d'Essentiel</span></div>
+        <div class="cmp-extra-item">Carte supplémentaire : 5€</div>
+        <div class="cmp-extra-item">Accès invité supplémentaire : 5€</div>
+      </div>
+      <div class="cmp-extra-box">
+        <div class="cmp-extra-box-header">⊕ Marketplace</div>
+        <div class="cmp-extra-item">Services COGEP</div>
+      </div>
+    </div>
+
+    <div class="cmp-legal">Version 1 — mise à jour le 11/02/2026 · Document à usage interne uniquement</div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 4 — ARBRE DÉCISIONNEL BESOINS CLIENT
+══════════════════════════════════════════════════════ -->
+<div id="page-besoins" class="page">
+
+  <div class="cmp-header" style="position:relative;">
+    <button class="page-back-btn" onclick="navigateBack()">← Retour</button>
+    <div class="logo-label">Arbre décisionnel</div>
+    <h1>Choisir la bonne offre selon les besoins client</h1>
+    <p>Cochez les fonctionnalités dont votre client a besoin — l'offre se précise automatiquement</p>
+  </div>
+
+  <div style="max-width:860px;margin:0 auto;padding:2rem 1.5rem 5rem;" id="besoins-container">
+
+    <div id="besoins-intro" style="text-align:center;margin-bottom:2rem;">
+      <p style="font-size:0.9rem;color:#7A5A8A;font-style:italic;">Sélectionnez les besoins de votre client pour obtenir une recommandation personnalisée</p>
+    </div>
+
+    <!-- RECOMMENDATION BOX -->
+    <div id="besoins-result-box" style="
+      position:sticky;top:62px;z-index:200;
+      background:white;border:2px solid #E8C0E8;border-radius:16px;
+      padding:1.1rem 1.5rem;margin-bottom:1.5rem;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      box-shadow:0 4px 20px rgba(45,11,62,0.09);
+      transition: border-color 0.3s, background 0.3s;
+    ">
+      <div>
+        <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#7A5A8A;margin-bottom:0.2rem;">Recommandation en cours</div>
+        <div id="besoins-result-name" style="font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:#2D0B3E;">Aucune sélection</div>
+        <div id="besoins-result-reason" style="font-size:0.78rem;color:#7A5A8A;margin-top:0.15rem;">Cochez au moins un besoin pour démarrer</div>
+      </div>
+      <div id="besoins-result-badge" style="
+        font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:800;
+        padding:0.5rem 1.2rem;border-radius:40px;white-space:nowrap;
+        background:#EEE;color:#888;transition:all 0.3s;
+      ">—</div>
+    </div>
+
+    <!-- RESET BUTTON -->
+    <div style="text-align:right;margin-bottom:1rem;">
+      <button onclick="besoinsReset()" style="background:none;border:1.5px solid #E8C0E8;padding:0.35rem 0.9rem;border-radius:20px;font-size:0.75rem;font-weight:500;color:#7A5A8A;cursor:pointer;transition:all 0.18s;" onmouseover="this.style.borderColor='#2D0B3E';this.style.color='#2D0B3E'" onmouseout="this.style.borderColor='#E8C0E8';this.style.color='#7A5A8A'">↺ Tout réinitialiser</button>
+    </div>
+
+    <!-- FEATURE GROUPS -->
+    <div id="besoins-groups"></div>
+
+  </div>
+</div>
+
+
+/* ══════════════════════════════
+   NAVIGATION BETWEEN PAGES
+══════════════════════════════ */
+const navHistory = [];
+
+function navigate(page) {
+  const currentActive = document.querySelector('.page.active');
+  const currentId = currentActive ? currentActive.id.replace('page-', '') : null;
+  if (currentId && currentId !== page) {
+    navHistory.push(currentId);
+  }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Push a state to the browser history so the back button stays within the site
+  history.pushState({ page }, '', '#' + page);
+}
+
+function navigateBack() {
+  if (navHistory.length > 0) {
+    const prev = navHistory.pop();
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + prev).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + prev);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    history.pushState({ page: prev }, '', '#' + prev);
+  } else {
+    navigate('home');
+  }
+}
+
+// Intercept browser back button
+window.addEventListener('popstate', function(e) {
+  if (e.state && e.state.page) {
+    const page = e.state.page;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + page);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    // No state = we're at the beginning, go to home
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-home').classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('nav-home').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+// Initialize the history state on load
+history.replaceState({ page: 'home' }, '', '#home');
+
+/* ══════════════════════════════
+   OFFRES TOOL
+══════════════════════════════ */
+const oClients = [
+  { id: 'sci-holding',  label: 'SCI / Holding',                      icon: '🏛️', offer: 'starter' },
+  { id: 'loueurs',      label: 'Loueurs en meublé',                   icon: '🏠', offer: 'starter' },
+  { id: 'sci-biens',    label: 'SCI avec plusieurs biens',            icon: '🏗️', offer: 'essentiel' },
+  { id: 'liberales',    label: 'Professions libérales',               icon: '⚖️', offer: 'essentiel' },
+  { id: 'agriculteurs', label: 'Agriculteurs *',                      icon: '🌾', offer: 'essentiel' },
+  { id: 'commerce',     label: 'Commerce de détail',                  icon: '🛍️', offer: 'avancee' },
+  { id: 'grossiste',    label: 'Grossiste / Négoce / Commerce de gros', icon: '📦', offer: 'avancee' },
+  { id: 'chr',          label: 'CHR',                                 icon: '🍽️', offer: 'avancee' },
+  { id: 'btp',          label: 'BTP / Artisans',                      icon: '🔨', offer: 'avancee' },
+  { id: 'pharmacies',   label: 'Pharmacies',                          icon: '💊', offer: 'avancee' },
+];
+const oBadgeLabel = { starter: 'Offre Starter', essentiel: 'Offre Essentiel', avancee: 'Offre Avancée' };
+const oBadgeClass = { starter: 'o-badge-starter', essentiel: 'o-badge-essentiel', avancee: 'o-badge-avancee' };
+
+const oOffers = {
+  avancee: { name: 'Offre Avancée', sections: [
+    { cls: 'o-piloter', title: 'Piloter en autonomie', items: [{ text: 'Dashboard de suivi des factures' }] },
+    { cls: 'o-payer', title: 'Payer / Encaisser', items: [{ text: 'Compte Pro (IBAN + 1ère carte)', offert: true }, { text: 'Initiation de paiements / prélèvements' }, { text: 'Encaissement / Décaissement / Suivi de caisse' }, { text: '<strong>Collecte et paiement des notes de frais</strong>' }] },
+    { cls: 'o-collaborer', title: 'Collaborer', items: [{ text: '1 accès utilisateur pour le/la dirigeant(e)' }, { text: 'Messagerie, notifications, accès aux livrables de mon expert-comptable' }, { text: '<strong>2 accès invités</strong>' }] },
+    { cls: 'o-ventes', title: 'Gérer mes ventes', items: [{ text: 'Edition de devis et factures dans un facturier <strong>avancé</strong> (illimité)' }, { text: 'Interconnexion avec logiciel de facturation' }, { text: '<strong>Relances automatiques des impayés</strong>' }, { text: '<strong>Bons de commandes & livraisons et gestion simplifiée des ventes & des stocks</strong>' }] },
+    { cls: 'o-conformite', title: 'Ma plateforme pour être conforme et serein', items: [{ text: 'Envoi / Réception de factures (e-reporting / e-invoicing)' }, { text: 'Centralisation des factures et partage à mon expert-comptable' }, { text: 'Agrégation bancaire' }, { text: '<strong>Coffre-fort à valeur probante</strong>' }, { text: '<strong>Trousseau de mots de passe</strong>' }] }
+  ]},
+  essentiel: { name: 'Offre Essentiel', sections: [
+    { cls: 'o-piloter', title: 'Piloter en autonomie', items: [{ text: 'Dashboard de suivi des factures' }] },
+    { cls: 'o-payer', title: 'Payer / Encaisser', items: [{ text: 'Compte Pro (IBAN + 1ère carte)', offert: true }, { text: 'Initiation de paiements / prélèvements' }, { text: 'Encaissement / Décaissement / Suivi de caisse' }, { text: '<strong>Collecte et paiement des notes de frais</strong>' }] },
+    { cls: 'o-collaborer', title: 'Collaborer', items: [{ text: '1 accès utilisateur pour le/la dirigeant(e)' }, { text: 'Messagerie, notifications, accès aux livrables de mon expert-comptable' }, { text: '<strong>2 accès invités</strong>' }] },
+    { cls: 'o-ventes', title: 'Gérer mes ventes', items: [{ text: 'Edition de devis et factures dans un facturier <strong>avancé</strong> (illimité)' }, { text: 'Interconnexion avec logiciel de facturation' }, { text: '<strong>Relances automatiques des impayés</strong>' }, { text: '<strong>Bons de commandes & livraisons et gestion simplifiée des ventes & des stocks</strong>' }] },
+    { cls: 'o-conformite', title: 'Ma plateforme pour être conforme et serein', items: [{ text: 'Envoi / Réception de factures (e-reporting / e-invoicing)' }, { text: 'Centralisation des factures et partage à mon expert-comptable' }, { text: 'Agrégation bancaire' }, { text: '<strong>Coffre-fort à valeur probante</strong>' }, { text: '<strong>Trousseau de mots de passe</strong>' }] }
+  ]},
+  starter: { name: 'Offre Starter', sections: [
+    { cls: 'o-piloter', title: 'Piloter en autonomie', items: [{ text: '<strong>Dashboard de suivi des factures</strong>' }] },
+    { cls: 'o-payer', title: 'Payer / Encaisser', items: [{ text: 'Compte Pro (IBAN + 1ère carte)', offert: true }, { text: '<strong>Initiation de paiements / prélèvements</strong>' }, { text: 'Encaissement / Décaissement / Suivi de caisse' }] },
+    { cls: 'o-collaborer', title: 'Collaborer', items: [{ text: '1 accès utilisateur pour le/la dirigeant(e)' }, { text: 'Messagerie, notifications' }] },
+    { cls: 'o-ventes', title: 'Gérer mes ventes', items: [{ text: 'Edition de devis et factures dans un facturier simple <strong>(3 / mois)</strong>' }, { text: 'Interconnexion avec logiciel de facturation' }] },
+    { cls: 'o-conformite', title: 'Ma plateforme pour être conforme et serein', items: [{ text: 'Envoi / Réception de factures (e-reporting / e-invoicing)' }, { text: 'Centralisation des factures et partage à mon expert-comptable' }, { text: 'Agrégation bancaire' }] }
+  ]}
+};
+
+const oContainer = document.getElementById('o-choices-container');
+oClients.forEach(c => {
+  const div = document.createElement('div');
+  div.className = 'o-choice-card';
+  div.innerHTML = `<span class="o-card-icon">${c.icon}</span><div class="o-card-title">${c.label}</div><span class="o-card-badge ${oBadgeClass[c.offer]}">${oBadgeLabel[c.offer]}</span>`;
+  div.addEventListener('click', () => oShowResult(c));
+  oContainer.appendChild(div);
+});
+
+function oShowResult(client) {
+  const offer = oOffers[client.offer];
+  const cls = client.offer;
+  let sectionsHtml = offer.sections.map(s => `
+    <div class="o-feature-section">
+      <div class="o-feature-section-header ${s.cls}">${s.title}</div>
+      <div class="o-feature-items">
+        ${s.items.map(item => `<div class="o-feature-item"><span class="o-check">✓</span><span>${item.text}${item.offert ? '<span class="o-offert-tag">Offert</span>' : ''}</span></div>`).join('')}
+      </div>
+    </div>`).join('');
+  document.getElementById('o-result-content').innerHTML = `
+    <div class="o-result-header ${cls}">
+      <div class="o-result-label">Recommandation pour</div>
+      <div class="o-result-client">${client.label}</div>
+      <div><span class="o-result-offer-name">${offer.name}</span></div>
+      <div class="o-result-preconisation">Nous préconisons cette offre pour ce profil client</div>
+    </div>
+    <div class="o-features-grid">${sectionsHtml}</div>
+    ${client.id === 'agriculteurs' ? '<p style="margin-top:1rem;font-size:0.76rem;color:#7A7A7A;text-align:center;">* Sous conditions spécifiques au secteur agricole</p>' : ''}`;
+  document.getElementById('o-screen-home').classList.remove('active');
+  document.getElementById('o-screen-result').classList.remove('active');
+  document.getElementById('o-screen-result').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function oGoBack() {
+  document.getElementById('o-screen-result').classList.remove('active');
+  document.getElementById('o-screen-home').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ══════════════════════════════
+   RC FACTURATION TOOL
+══════════════════════════════ */
+function rcShowPanel(id) {
+  document.querySelectorAll('.rc-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('rc-panel-' + id);
+  if (panel) panel.classList.add('active');
+  document.querySelectorAll('.rc-qtab').forEach(t => {
+    const txt = t.textContent.toLowerCase().trim();
+    t.classList.toggle('active',
+      (id === 'vue-ensemble' && txt.includes('ensemble')) ||
+      (id === 'sci' && txt === 'sci') ||
+      (id === 'holding' && txt === 'holding') ||
+      (id === 'lmnp' && txt.includes('loueurs')) ||
+      (id === 'bnc' && txt.includes('bnc')) ||
+      (id === 'sante' && txt.includes('santé')) ||
+      (id === 'agri' && txt.includes('agri')) ||
+      (id === 'commerce' && txt === 'commerce') ||
+      (id === 'chr' && txt === 'chr') ||
+      (id === 'btp' && txt === 'btp') ||
+      (id === 'pharma' && txt.includes('pharma')) ||
+      (id === 'sanctions' && txt.includes('sanction'))
+    );
+  });
+}
+
+function rcSetActive(el) {
+  document.querySelectorAll('.rc-sidebar-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function rcSetActiveByPanel(id) {
+  document.querySelectorAll('.rc-sidebar-item').forEach(item => {
+    item.classList.remove('active');
+    const t = item.textContent.toLowerCase();
+    if ((id === 'vue-ensemble' && t.includes('ensemble')) ||
+        (id === 'sci' && t.includes('sci') && !t.includes('holding')) ||
+        (id === 'holding' && t.includes('holding')) ||
+        (id === 'lmnp' && t.includes('lmnp')) ||
+        (id === 'bnc' && t.includes('bnc')) ||
+        (id === 'sante' && t.includes('santé')) ||
+        (id === 'agri' && t.includes('agri')) ||
+        (id === 'commerce' && t.includes('commerce')) ||
+        (id === 'chr' && t.includes('chr')) ||
+        (id === 'btp' && t.includes('btp')) ||
+        (id === 'pharma' && t.includes('pharma')) ||
+        (id === 'sanctions' && t.includes('sanction')))
+      item.classList.add('active');
+  });
+}
+
+/* ══════════════════════════════
+   ARBRE DÉCISIONNEL — BESOINS CLIENT
+══════════════════════════════ */
+const besoinsGroups = [
+  {
+    id: 'conformite',
+    icon: '📋',
+    title: 'Conformité & réception de factures',
+    features: [
+      { id: 'reception', label: 'Réception de factures électroniques (e-invoicing)', minOffer: 'basic' },
+      { id: 'envoi', label: 'Envoi de factures électroniques (e-reporting)', minOffer: 'basic' },
+      { id: 'centralisation', label: 'Centralisation & partage à l\'expert-comptable', minOffer: 'basic' },
+      { id: 'agre_bancaire', label: 'Agrégation bancaire', minOffer: 'basic' },
+      { id: 'coffre', label: 'Coffre-fort à valeur probante', minOffer: 'essentiel' },
+      { id: 'trousseau', label: 'Trousseau de mots de passe', minOffer: 'essentiel' },
+    ]
+  },
+  {
+    id: 'paiements',
+    icon: '💳',
+    title: 'Paiements & encaissements',
+    features: [
+      { id: 'iban', label: 'Compte Pro (IBAN + carte)', minOffer: 'essentiel' },
+      { id: 'paiements', label: 'Initiation de paiements / prélèvements', minOffer: 'essentiel' },
+      { id: 'caisse', label: 'Encaissement / Décaissement / Suivi de caisse', minOffer: 'essentiel' },
+      { id: 'notes_frais', label: 'Collecte et paiement des notes de frais', minOffer: 'avancee' },
+    ]
+  },
+  {
+    id: 'ventes',
+    icon: '🧾',
+    title: 'Gestion des ventes',
+    features: [
+      { id: 'facturier_simple', label: 'Facturier simple (3 factures/mois)', minOffer: 'basic' },
+      { id: 'facturier_illimite', label: 'Facturier illimité', minOffer: 'essentiel' },
+      { id: 'facturier_avance', label: 'Facturier avancé illimité (devis, BC, BL…)', minOffer: 'avancee' },
+      { id: 'relances', label: 'Relances automatiques des impayés', minOffer: 'avancee' },
+      { id: 'stocks', label: 'Bons de commandes, livraisons & gestion des stocks', minOffer: 'avancee' },
+      { id: 'logiciel', label: 'Interconnexion logiciel de facturation existant', minOffer: 'basic' },
+    ]
+  },
+  {
+    id: 'collaboration',
+    icon: '👥',
+    title: 'Collaboration & accès',
+    features: [
+      { id: 'messagerie', label: 'Messagerie & notifications', minOffer: 'basic' },
+      { id: 'livrables', label: 'Accès aux livrables de l\'expert-comptable', minOffer: 'essentiel' },
+      { id: 'invites', label: '2 accès invités (collaborateurs, associés…)', minOffer: 'essentiel' },
+    ]
+  },
+  {
+    id: 'pilotage',
+    icon: '📊',
+    title: 'Pilotage & tableaux de bord',
+    features: [
+      { id: 'dashboard', label: 'Dashboard de suivi des factures', minOffer: 'essentiel' },
+      { id: 'tdb_avance', label: 'Tableaux de bord avancés avec indicateurs personnalisés', minOffer: 'pilotage' },
+      { id: 'previsionnel', label: 'Prévisionnel & Business Plan', minOffer: 'pilotage' },
+    ]
+  },
+];
+
+const offerOrder = ['basic', 'essentiel', 'avancee', 'pilotage'];
+const offerMeta = {
+  basic:    { label: 'Offre Basic',    price: 'Offert',   color: '#5A1A7A', bg: 'rgba(90,26,122,0.1)' },
+  essentiel:{ label: 'Offre Essentiel', price: '29€/mois HT', color: '#8B1A9A', bg: 'rgba(139,26,154,0.12)' },
+  avancee:  { label: 'Offre Avancée',  price: '49€/mois HT', color: '#2D0B3E', bg: 'rgba(240,150,240,0.25)' },
+  pilotage: { label: 'Offre Pilotage', price: '99€/mois HT', color: '#1D0B2E', bg: '#F096F0' },
+};
+
+const besoinsChecked = new Set();
+
+function besoinsGetRecommendation() {
+  if (besoinsChecked.size === 0) return null;
+  let maxIdx = 0;
+  besoinsChecked.forEach(id => {
+    for (const g of besoinsGroups) {
+      const f = g.features.find(f => f.id === id);
+      if (f) {
+        const idx = offerOrder.indexOf(f.minOffer);
+        if (idx > maxIdx) maxIdx = idx;
+      }
+    }
+  });
+  return offerOrder[maxIdx];
+}
+
+function besoinsUpdateResult() {
+  const offer = besoinsGetRecommendation();
+  const box = document.getElementById('besoins-result-box');
+  const name = document.getElementById('besoins-result-name');
+  const reason = document.getElementById('besoins-result-reason');
+  const badge = document.getElementById('besoins-result-badge');
+
+  if (!offer) {
+    name.textContent = 'Aucune sélection';
+    reason.textContent = 'Cochez au moins un besoin pour démarrer';
+    badge.textContent = '—';
+    badge.style.background = '#EEE';
+    badge.style.color = '#888';
+    box.style.borderColor = '#E8C0E8';
+    return;
+  }
+
+  const m = offerMeta[offer];
+  name.textContent = m.label;
+  reason.textContent = `${besoinsChecked.size} besoin${besoinsChecked.size > 1 ? 's' : ''} sélectionné${besoinsChecked.size > 1 ? 's' : ''} · ${m.price}`;
+  badge.textContent = m.label;
+  badge.style.background = offer === 'pilotage' ? '#F096F0' : m.bg;
+  badge.style.color = offer === 'pilotage' ? '#2D0B3E' : m.color;
+  box.style.borderColor = m.color;
+
+  // Highlight incompatible features
+  document.querySelectorAll('.besoins-feature-item').forEach(el => {
+    const minOffer = el.dataset.minOffer;
+    const minIdx = offerOrder.indexOf(minOffer);
+    const recIdx = offerOrder.indexOf(offer);
+    // Features already covered glow green
+    const isChecked = besoinsChecked.has(el.dataset.featureId);
+    const label = el.querySelector('.besoins-feature-label');
+    if (isChecked) {
+      label.style.color = '#2D6A4F';
+    } else {
+      label.style.color = '';
+    }
+  });
+}
+
+function besoinsToggle(id, el) {
+  if (besoinsChecked.has(id)) {
+    besoinsChecked.delete(id);
+    el.classList.remove('checked');
+  } else {
+    besoinsChecked.add(id);
+    el.classList.add('checked');
+  }
+  besoinsUpdateResult();
+}
+
+function besoinsReset() {
+  besoinsChecked.clear();
+  document.querySelectorAll('.besoins-feature-item').forEach(el => {
+    el.classList.remove('checked');
+    const label = el.querySelector('.besoins-feature-label');
+    if (label) label.style.color = '';
+  });
+  besoinsUpdateResult();
+}
+
+// Build the groups UI
+(function buildBesoins() {
+  const container = document.getElementById('besoins-groups');
+  const style = document.createElement('style');
+  style.textContent = `
+    .besoins-group { background:white; border:1.5px solid #E8C0E8; border-radius:14px; overflow:hidden; margin-bottom:1rem; }
+    .besoins-group-header { background:#2D0B3E; color:white; padding:0.75rem 1.2rem; display:flex; align-items:center; gap:0.6rem; font-family:'Syne',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
+    .besoins-group-header .bg-icon { font-size:1rem; }
+    .besoins-features-list { padding:0.4rem 0; }
+    .besoins-feature-item { display:flex; align-items:center; gap:0.8rem; padding:0.7rem 1.2rem; cursor:pointer; transition:background 0.15s; border-bottom:1px solid #F0D8F0; position:relative; }
+    .besoins-feature-item:last-child { border-bottom:none; }
+    .besoins-feature-item:hover { background:#FDF0FD; }
+    .besoins-feature-item.checked { background:rgba(45,11,62,0.04); }
+    .besoins-checkbox { width:20px; height:20px; border:2px solid #D0B0D0; border-radius:5px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all 0.18s; background:white; }
+    .besoins-feature-item.checked .besoins-checkbox { background:#2D0B3E; border-color:#2D0B3E; }
+    .besoins-checkbox-check { color:white; font-size:0.75rem; opacity:0; transition:opacity 0.15s; }
+    .besoins-feature-item.checked .besoins-checkbox-check { opacity:1; }
+    .besoins-feature-label { font-size:0.85rem; color:#2D0B3E; font-weight:500; line-height:1.3; transition:color 0.2s; flex:1; }
+    .besoins-offer-tag { font-size:0.6rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:0.12rem 0.45rem; border-radius:4px; flex-shrink:0; }
+    .besoins-tag-basic { background:rgba(90,26,122,0.1); color:#5A1A7A; }
+    .besoins-tag-essentiel { background:rgba(139,26,154,0.12); color:#8B1A9A; }
+    .besoins-tag-avancee { background:rgba(240,150,240,0.25); color:#2D0B3E; }
+    .besoins-tag-pilotage { background:#F096F0; color:#2D0B3E; }
+  `;
+  document.head.appendChild(style);
+
+  besoinsGroups.forEach(group => {
+    const groupEl = document.createElement('div');
+    groupEl.className = 'besoins-group';
+    const header = `<div class="besoins-group-header"><span class="bg-icon">${group.icon}</span>${group.title}</div>`;
+    const items = group.features.map(f => `
+      <div class="besoins-feature-item" data-feature-id="${f.id}" data-min-offer="${f.minOffer}" onclick="besoinsToggle('${f.id}', this)">
+        <div class="besoins-checkbox"><span class="besoins-checkbox-check">✓</span></div>
+        <span class="besoins-feature-label">${f.label}</span>
+        <span class="besoins-offer-tag besoins-tag-${f.minOffer}">${offerMeta[f.minOffer].label}</span>
+      </div>
+    `).join('');
+    groupEl.innerHTML = header + `<div class="besoins-features-list">${items}</div>`;
+    container.appendChild(groupEl);
+  });
+})();
+</script>
+</body>
+</html>
